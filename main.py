@@ -1,4 +1,4 @@
-"""news-image-20261205 entrypoint (Python 3.13, standard library only).
+"""news-image-20261205 v2 entrypoint (Python 3.13, standard library only).
 
 The poster image is pre-rendered and shipped in this repository as
 entry.png. This program only copies it to the output directory, so both
