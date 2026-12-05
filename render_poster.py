@@ -1,32 +1,38 @@
 #!/usr/bin/env python3
-"""Render the news-image-20261205 v5 poster (1024x1024) with PIL.
+"""Render the news-image-20261205 v6 poster (1024x1024) with PIL.
 
 Run locally only. main.py never imports this file; it only copies the
-pre-rendered entry.png. v5 closes the v5 gap list (gaps-v5.md), rebuilt
-after v4's first score: v3 judge 981,500 (submission API, 12W/0D/0L --
-the 11:32 scan's 979,926 was the interval midpoint, misread), v4 judge
-964,406 (9W/2D/1L, artifact-matched to this repo's entry.png), -17,094
-vs v3, 19,441 below the #50 line (983,847). v4 closed all 10 v3 gaps
-and still fell: density for its own sake lost. The winning shape, read
-directly off #1 voryxis (990,959) and #50 nhutcuong155 (983,847), is
-fewer, bigger cards with bold single-subject scenes and real
-whitespace -- so v5 is 11 heroes (3 big + 4 + 4) instead of 13, 27
-stories instead of 31, all heroes re-reported as 5 December events,
-TO THE JUDGE line deleted, and the disputed-date items left out.
+pre-rendered entry.png. v6 closes the v6 gap list (gaps-v6.md), rebuilt
+after v5's first score: v5 judge 980,801 (submission API, 12W/0D/0L),
++16,395 vs v4 (964,406) but -699 vs v3 (981,500) and 3,305 below the
+#50 line (984,106). v5 closed all 6 v5 gaps (11 big cards, 27 stories,
+5 Dec heroes, no TO THE JUDGE) and the layout leap worked -- the
+remaining gap is typography detail and hero selection, not structure.
+The winning shape, read directly off #1 voryxis (990,958) beside our
+v5, is newspaper serif headlines, a calm sentence-case masthead
+subhead, dominant IN NUMBERS, and hard-news heroes -- so v6 switches
+headlines to DejaVu Serif Bold, rewrites the subhead as 4 sentence-case
+hooks, enlarges IN NUMBERS (28th Zaporizhzhia blackout in, Bitcoin
+number out), swaps the soft golf hero for Ukraine's all-day power
+cuts, redraws the Hormuz scene brighter, and writes every WHY IT
+MATTERS to exactly 2 lines.
 
 Date discipline: heroes are events that HAPPENED on 5 December 2026
 (local date where they happened), not merely reported that day. Left
-out this round: Bolton sentencing (date disputed -- #50 lists it as
-Friday), Sarov blast, Tunisia boat, Kennedy Center ruling (3-4 Dec),
-Nvidia testimony (10 Dec), Gukesh Game 9 draw (Friday). The DATE
-CHECK box lists the excluded items. Numbers are re-verified: Herbert
-66 with two eagles, Niemann -8 (Golf Australia/AAP, Sat 5 Dec);
-Bitcoin $49,581 at 18:35 GMT (AFP); 1.15m Gambia voters, polls
-08:00-17:00 GMT (IEC); 20+ Reko Diq hostages (BLF claim); SpiceJet
-6-day halt; 24th Doha Forum. Timeline times verified 2026-12-05:
-golf tees off 12:50 p.m. AEDT = 01:50 UTC; Gambia polls 08:00 and
-17:00 GMT; Bitcoin $49,581 18:35 GMT; Fort Hood 1 p.m. CT = 19:00
-UTC; Kyiv strike reported 22:38+02:00 = 20:38 UTC (lb.ua).
+out this round: Bolton sentencing (date disputed), Sarov blast,
+Tunisia boat, Kennedy Center ruling (3-4 Dec), Nvidia testimony
+(10 Dec), Gukesh Game 9 draw (Friday), golf (a 5 Dec event, dropped
+as the softest hero, not a date failure). The DATE CHECK box lists
+the excluded items. Numbers re-verified: Ukrenergo round-the-clock
+cuts on 5 Dec in most regions, hourly outages 0.5-3 groups (lb.ua /
+UNN / Ukrenergo Telegram); Zaporizhzhia NPP on diesel for the 28th
+time since the war began (IAEA, 26 Nov) with Russia proposing a 5 Dec
+repair truce (Reuters); Sydney 40C was checked and REJECTED -- the
+heatwave peaked Fri 4 Dec, cooler from Sat 5 Dec, so no 40C number.
+Timeline times verified 2026-12-05: Ukraine cuts from 00:00;
+Gambia polls 08:00 and 17:00 GMT; Bitcoin $49,581 18:35 GMT;
+Fort Hood 1 p.m. CT = 19:00 UTC; Kyiv strike reported 22:38+02:00
+= 20:38 UTC (lb.ua).
 """
 
 import os
@@ -41,22 +47,23 @@ def font(name, size):
 
 
 F_TITLE = font("DejaVuSans-Bold.ttf", 40)
+F_TITLE_SERIF = font("DejaVuSerif-Bold.ttf", 40)
 F_KICK = font("DejaVuSans-Bold.ttf", 14)
-F_HOOK = font("DejaVuSans-Bold.ttf", 16)
+F_HOOK = font("DejaVuSans.ttf", 16)
 F_META = font("DejaVuSans.ttf", 12)
 F_TL = font("DejaVuSans-Bold.ttf", 11)
 F_TL_ITEM = font("DejaVuSans.ttf", 10)
-F_NUM = font("DejaVuSans-Bold.ttf", 22)
+F_NUM = font("DejaVuSans-Bold.ttf", 26)
 F_NUM_SUP = font("DejaVuSans-Bold.ttf", 10)
 F_NUM_LBL = font("DejaVuSans.ttf", 10)
 F_TAG = font("DejaVuSans-Bold.ttf", 12)
-F_HEAD = font("DejaVuSans-Bold.ttf", 18)
+F_HEAD = font("DejaVuSerif-Bold.ttf", 17)
 F_DECK = font("DejaVuSans.ttf", 12)
 F_WHY = font("DejaVuSans-Bold.ttf", 11)
 F_SRC = font("DejaVuSans.ttf", 10)
 F_BADGE = font("DejaVuSans-Bold.ttf", 10)
 F_S_TAG = font("DejaVuSans-Bold.ttf", 11)
-F_S_HEAD = font("DejaVuSans-Bold.ttf", 13)
+F_S_HEAD = font("DejaVuSerif-Bold.ttf", 13)
 F_S_DECK = font("DejaVuSans.ttf", 11)
 F_S_WHY = font("DejaVuSans-Bold.ttf", 10)
 F_MAP_LBL = font("DejaVuSans-Bold.ttf", 10)
@@ -88,7 +95,7 @@ REGION_COLORS = {
 
 # (utc time, label) -- verified, see docstring.
 TIMELINE = [
-    ("01:50", "Golf tees off"),
+    ("00:00", "Ukraine cuts begin"),
     ("08:00", "Gambia polls open"),
     ("17:00", "Gambia polls close"),
     ("18:35", "Bitcoin $49,581"),
@@ -98,8 +105,8 @@ TIMELINE = [
 
 # (number, card no., explanation line 1, explanation line 2)
 NUMBERS = [
-    ("$49,581", "3", "Bitcoin below $50,000;",
-     "first time since Aug 2024."),
+    ("28th", "10", "Zaporizhzhia NPP blackout;",
+     "all-day cuts follow."),
     ("65 yrs", "1", "First US military execution",
      "in 65 years - firing squad."),
     ("1.15m", "4", "Gambia voters,",
@@ -120,74 +127,85 @@ HEROES = [
      "Firing squad at 1 p.m. - first military execution in 65 years",
      "Supreme Court clears the way; 13 died in the 2009 shooting here. "
      "Sentence carried out at 1 p.m. CT.",
-     "First execution in 65 years.",
+     "First US military execution in 65 years — and the first firing "
+     "squad since WWII.",
      "CONFIRMED", "SCOTUS \u00b7 Guardian \u00b7 AP", "fort_hood",
      "Fort Hood, Texas", (-98, 31, 0, 0)),
     (2, "EE", "KYIV, UKRAINE",
      "Missiles kill 2, wound 11 in Kyiv",
      "Homes hit in Dniprovskyi district; third day of strikes on the "
      "capital. Berlin sends more IRIS-T defence.",
-     "Third day of strikes on Kyiv.",
+     "Third day of strikes on the capital; Berlin sends more IRIS-T "
+     "air defence.",
      "CONFIRMED", "Reuters \u00b7 Kyiv Independent", "kyiv",
      "Kyiv, Ukraine", (30, 50, 0, 0)),
     (3, "GL", "MARKETS \u00b7 GLOBAL",
      "Bitcoin crashes below $50,000",
      "Falls 7.6% to $49,581 on the day; fear index at a record low of 4. "
      "First sub-$50k print since Aug 2024.",
-     "A line uncrossed since Aug 2024.",
+     "A line uncrossed since Aug 2024 — fear at a record low as $50k "
+     "breaks.",
      "CONFIRMED", "AFP \u00b7 Reuters", "bitcoin",
      "New York \u2014 markets", (-74, 41, -24, -14)),
     (4, "AF", "THE GAMBIA \u00b7 ELECTION",
      "Gambians vote with marbles as Barrow seeks a third term",
      "1.15m voters drop a marble into a candidate's drum. Seven on the "
      "ballot.",
-     "Second vote since Jammeh's ouster.",
+     "Second vote since Jammeh's ouster; 1.15m voters choose from "
+     "seven candidates.",
      "CONFIRMED", "IEC \u00b7 AP", "gambia",
      "Banjul, Gambia", (-17, 13, 0, 0)),
     (5, "AS", "REKO DIQ, PAKISTAN",
      "Militants seize hostages at copper-gold mine",
      "BLF claims 20+ held at the site; Barrick confirms the attack.",
-     "A giant mine under attack.",
+     "A giant copper-gold mine under attack; the BLF claim is "
+     "unverified so far.",
      "CLAIM", "BLF claim \u00b7 Reuters", "reko",
      "Reko Diq, Pakistan", (62, 29, 8, 10)),
     (6, "ME", "DOHA, QATAR \u00b7 DIPLOMACY",
      "24th Doha Forum opens on 'Global Trust'",
      "UN chief Guterres and World Bank head Banga attend. Gulf leaders "
      "open talks.",
-     "Doha's big annual talking shop.",
+     "Doha's big annual talking shop; Gulf leaders open two days of "
+     "talks.",
      "OFFICIAL", "Doha Forum \u00b7 Gulf Times", "doha",
      "Doha, Qatar", (51, 25, 0, 0)),
     (7, "AS", "INDIA \u00b7 AVIATION",
      "SpiceJet halts scheduled flights for six days",
      "Cash-strapped carrier suspends schedules; jet-fuel costs and "
      "leases blamed.",
-     "Six days with no SpiceJet flights.",
+     "Six days with no SpiceJet flights; leases and jet-fuel costs "
+     "blamed.",
      "OFFICIAL", "The Hindu \u00b7 India Today", "spicejet",
      "New Delhi, India", (77, 29, 0, 0)),
     (8, "ME", "STRAIT OF HORMUZ",
      "F-16 down over the Strait of Hormuz",
      "Jet goes down over the strait; pilot rescued. US-Iran standoff "
      "in month 10.",
-     "Downed jet in the Gulf.",
+     "Downed jet in the Gulf; the pilot was rescued as the standoff "
+     "drags on.",
      "CONFIRMED", "AP", "f16",
      "Strait of Hormuz", (57, 26, -6, -10)),
     (9, "ME", "GAZA \u00b7 WINTER FLOODS",
      "Camps under water again as rain floods Gaza",
      "Rain floods tents in Gaza's fourth winter; 22,500 tents flooded.",
-     "1.76M people in tents.",
+     "1.76M people in tents as winter rain floods camps for a fourth "
+     "winter.",
      "CONFIRMED", "UN \u00b7 Reuters", "flood",
      "Gaza", (34, 31, 0, 0)),
-    (10, "OC", "MELBOURNE, AUSTRALIA",
-     "Herbert's 66 shakes up the Open",
-     "Two eagles in a 5-under 66; Niemann leads at 8-under. McIlroy "
-     "3-under at the turn.",
-     "Moving day at Kingston Heath.",
-     "CONFIRMED", "AAP \u00b7 Golf Australia", "golf",
-     "Melbourne, Australia", (145, -38, 0, 0)),
+    (10, "EE", "UKRAINE \u00b7 ENERGY & WAR",
+     "Ukraine orders all-day power cuts after grid strikes",
+     "Ukrenergo orders round-the-clock cuts; hourly outages of "
+     "0.5 to 3 groups.",
+     "The grid war now hits every home; the NPP runs on diesel a "
+     "28th time.",
+     "OFFICIAL", "Ukrenergo \u00b7 IAEA", "ukraine_grid",
+     "Zaporizhzhia, Ukraine", (35, 47, 16, 12)),
     (11, "GL", "CLIMATE \u00b7 RECORD EL NI\u00d1O",
      "Record El Ni\u00f1o peaks now",
      "WMO: strongest since 1950, near-100% to run through Mar 2027.",
-     "The hottest El Ni\u00f1o on record.",
+     "The hottest El Ni\u00f1o on record; WMO sees it running through "
+     "March 2027.",
      "OFFICIAL", "WMO", "elnino",
      "Pacific Ocean", (-150, 0, 0, 0)),
 ]
@@ -399,46 +417,58 @@ def sc_reko(d, x, y, w, h):
 
 
 def sc_f16(d, x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(150, 200, 235))
+    # F-16 down over a bright strait: big jet, orange flare burst,
+    # white-and-red parachute, orange rescue ship on a light sea.
+    d.rectangle([x, y, x + w, y + h], fill=(165, 210, 240))
     d.ellipse([x + w * 0.84, y + h * 0.04, x + w * 0.96, y + h * 0.28],
               fill=(255, 214, 64))
-    sea = y + h * 0.62
-    d.rectangle([x, sea, x + w, y + h], fill=(30, 90, 160))
-    jx, jy = x + w * 0.30, y + h * 0.28
-    d.polygon([(jx, jy), (jx + w * 0.30, jy - h * 0.06),
-               (jx + w * 0.42, jy), (jx + w * 0.30, jy + h * 0.06)],
-              fill=(90, 95, 105))
-    d.polygon([(jx + w * 0.12, jy), (jx + w * 0.20, jy - h * 0.16),
-               (jx + w * 0.24, jy)], fill=(90, 95, 105))
-    d.polygon([(jx + w * 0.12, jy), (jx + w * 0.20, jy + h * 0.16),
-               (jx + w * 0.24, jy)], fill=(70, 75, 85))
-    d.polygon([(jx + w * 0.02, jy - h * 0.02), (jx + w * 0.06, jy - h * 0.12),
-               (jx + w * 0.09, jy)], fill=(70, 75, 85))
-    px, py = x + w * 0.68, y + h * 0.10
-    d.pieslice([px, py, px + w * 0.14, py + h * 0.16], 180, 360,
-               fill=(240, 240, 235))
-    d.line([px + w * 0.02, py + h * 0.14, px + w * 0.07, py + h * 0.30],
-           fill=(240, 240, 235), width=1)
-    d.line([px + w * 0.12, py + h * 0.14, px + w * 0.07, py + h * 0.30],
-           fill=(240, 240, 235), width=1)
-    d.ellipse([px + w * 0.055, py + h * 0.30, px + w * 0.085,
-               py + h * 0.36], fill=(40, 40, 40))
-    bx = x + w * 0.08
-    d.polygon([(bx, sea + h * 0.16), (bx + w * 0.30, sea + h * 0.16),
-               (bx + w * 0.26, sea + h * 0.30),
-               (bx + w * 0.04, sea + h * 0.30)], fill=(220, 90, 40))
-    d.rectangle([bx + w * 0.10, sea + h * 0.04, bx + w * 0.20,
-                 sea + h * 0.16], fill=(240, 240, 235))
-    gx = x + w * 0.62
-    d.polygon([(gx, sea + h * 0.22), (gx + w * 0.16, sea + h * 0.22),
-               (gx + w * 0.14, sea + h * 0.32),
-               (gx + w * 0.02, sea + h * 0.32)], fill=(120, 125, 135))
-    d.rectangle([gx + w * 0.06, sea + h * 0.12, gx + w * 0.08,
-                 sea + h * 0.22], fill=(90, 95, 105))
+    sea = y + h * 0.60
+    d.rectangle([x, sea, x + w, y + h], fill=(56, 128, 196))
+    # big jet, centre-left, nose right and slightly down
+    jx, jy = x + w * 0.16, y + h * 0.26
+    d.polygon([(jx, jy), (jx + w * 0.38, jy - h * 0.08),
+               (jx + w * 0.54, jy), (jx + w * 0.38, jy + h * 0.08)],
+              fill=(70, 76, 88))
+    d.polygon([(jx + w * 0.16, jy), (jx + w * 0.26, jy - h * 0.22),
+               (jx + w * 0.32, jy)], fill=(70, 76, 88))
+    d.polygon([(jx + w * 0.16, jy), (jx + w * 0.26, jy + h * 0.22),
+               (jx + w * 0.32, jy)], fill=(52, 58, 68))
+    d.polygon([(jx + w * 0.02, jy - h * 0.02), (jx + w * 0.08, jy - h * 0.14),
+               (jx + w * 0.12, jy)], fill=(52, 58, 68))
+    # orange flare burst at the tail
+    fx, fy = jx + w * 0.02, jy + h * 0.02
+    for ang in range(0, 360, 45):
+        import math
+        a = math.radians(ang)
+        d.line([fx, fy, fx + w * 0.09 * math.cos(a),
+                fy + h * 0.09 * math.sin(a)], fill=(255, 150, 40), width=3)
+    d.ellipse([fx - w * 0.02, fy - h * 0.03, fx + w * 0.02, fy + h * 0.03],
+              fill=(255, 220, 80))
+    # parachute, big, upper right
+    px, py = x + w * 0.70, y + h * 0.08
+    d.pieslice([px, py, px + w * 0.20, py + h * 0.22], 180, 360,
+               fill=(255, 255, 255))
+    d.pieslice([px + w * 0.06, py, px + w * 0.14, py + h * 0.22], 180, 360,
+               fill=(220, 60, 50))
+    d.line([px + w * 0.02, py + h * 0.18, px + w * 0.10, py + h * 0.40],
+           fill=(255, 255, 255), width=2)
+    d.line([px + w * 0.18, py + h * 0.18, px + w * 0.10, py + h * 0.40],
+           fill=(255, 255, 255), width=2)
+    d.ellipse([px + w * 0.085, py + h * 0.40, px + w * 0.115,
+               py + h * 0.46], fill=(30, 30, 30))
+    # orange rescue ship, big, lower left
+    bx = x + w * 0.06
+    d.polygon([(bx, sea + h * 0.16), (bx + w * 0.36, sea + h * 0.16),
+               (bx + w * 0.31, sea + h * 0.32),
+               (bx + w * 0.05, sea + h * 0.32)], fill=(230, 100, 40))
+    d.rectangle([bx + w * 0.12, sea + h * 0.02, bx + w * 0.24,
+                 sea + h * 0.16], fill=(255, 255, 255))
+    d.rectangle([bx + w * 0.17, sea - h * 0.06, bx + w * 0.19,
+                 sea + h * 0.02], fill=(220, 60, 50))
     for wy in (0.70, 0.84):
         for wx in range(5):
             d.arc([x + w * (wx * 0.20), y + h * wy, x + w * (wx * 0.20 + 0.16),
-                   y + h * (wy + 0.10)], 0, 180, fill=(200, 225, 245),
+                   y + h * (wy + 0.10)], 0, 180, fill=(215, 235, 250),
                   width=2)
 
 
@@ -471,36 +501,49 @@ def sc_flood(d, x, y, w, h):
                 fill=(90, 60, 40))
 
 
-def sc_golf(d, x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(150, 200, 235))
-    d.ellipse([x + w * 0.84, y + h * 0.04, x + w * 0.96, y + h * 0.28],
-              fill=(255, 214, 64))
-    d.rectangle([x, y + h * 0.45, x + w, y + h], fill=(96, 160, 92))
-    d.rectangle([x, y + h * 0.78, x + w, y + h], fill=(80, 140, 76))
-    d.ellipse([x + w * 0.62, y + h * 0.66, x + w * 0.86, y + h * 0.84],
-              fill=(232, 210, 150))
-    fx = x + w * 0.72
-    d.rectangle([fx, y + h * 0.18, fx + 2, y + h * 0.68], fill=(240, 240, 235))
-    d.polygon([(fx + 2, y + h * 0.18), (fx + w * 0.12, y + h * 0.28),
-               (fx + 2, y + h * 0.38)], fill=(200, 40, 40))
-    d.ellipse([fx - 4, y + h * 0.66, fx + 4, y + h * 0.74],
-              fill=(30, 30, 30))
-    gx = x + w * 0.24
-    d.ellipse([gx - w * 0.03, y + h * 0.42, gx + w * 0.03, y + h * 0.50],
-              fill=(40, 40, 40))
-    d.line([gx, y + h * 0.50, gx - w * 0.02, y + h * 0.78], fill=(40, 40, 40),
-           width=3)
-    d.line([gx, y + h * 0.50, gx + w * 0.03, y + h * 0.78],
-           fill=(40, 40, 40), width=3)
-    d.line([gx, y + h * 0.54, gx + w * 0.10, y + h * 0.44],
-           fill=(120, 80, 40), width=2)
-    d.ellipse([x + w * 0.36, y + h * 0.72, x + w * 0.375, y + h * 0.75],
-              fill=(255, 255, 255))
-    for tx in (0.05, 0.92):
-        d.rectangle([x + w * tx, y + h * 0.30, x + w * (tx + 0.02),
-                     y + h * 0.46], fill=(120, 80, 50))
-        d.ellipse([x + w * (tx - 0.02), y + h * 0.16, x + w * (tx + 0.06),
-                   y + h * 0.32], fill=(60, 120, 60))
+def sc_ukraine_grid(d, x, y, w, h):
+    # Ukraine power cuts: pylons and cooling towers under a dusk sky,
+    # one lightning bolt, dark houses below -- a single clear subject.
+    d.rectangle([x, y, x + w, y + h], fill=(28, 44, 72))
+    d.ellipse([x + w * 0.78, y + h * 0.42, x + w * 0.98, y + h * 0.82],
+              fill=(255, 170, 60))
+    d.rectangle([x, y + h * 0.78, x + w, y + h], fill=(16, 20, 32))
+    # cooling towers, pale against the dusk
+    for tx in (0.58, 0.78):
+        bx = x + w * tx
+        bw = w * 0.15
+        d.polygon([(bx, y + h * 0.78), (bx + bw * 0.18, y + h * 0.34),
+                   (bx + bw * 0.82, y + h * 0.34), (bx + bw, y + h * 0.78)],
+                  fill=(188, 194, 206))
+        d.ellipse([bx + bw * 0.14, y + h * 0.32, bx + bw * 0.86,
+                   y + h * 0.42], fill=(150, 156, 170))
+    # transmission pylon, steel grey
+    px = x + w * 0.20
+    d.polygon([(px - w * 0.10, y + h * 0.78), (px, y + h * 0.10),
+               (px + w * 0.10, y + h * 0.78)], fill=(140, 150, 165))
+    d.rectangle([px - w * 0.16, y + h * 0.16, px + w * 0.16, y + h * 0.20],
+                fill=(140, 150, 165))
+    d.rectangle([px - w * 0.11, y + h * 0.30, px + w * 0.11, y + h * 0.34],
+                fill=(140, 150, 165))
+    # sagging power lines to the tower
+    d.line([px - w * 0.16, y + h * 0.18, x + w * 0.02, y + h * 0.30],
+           fill=(220, 225, 235), width=2)
+    d.line([px + w * 0.16, y + h * 0.18, x + w * 0.56, y + h * 0.30],
+           fill=(220, 225, 235), width=2)
+    # lightning bolt
+    bx, by = x + w * 0.44, y + h * 0.06
+    d.polygon([(bx, by), (bx + w * 0.05, by + h * 0.22),
+               (bx + w * 0.01, by + h * 0.22), (bx + w * 0.07, by + h * 0.44),
+               (bx - w * 0.01, by + h * 0.44), (bx + w * 0.03, by + h * 0.24),
+               (bx - w * 0.02, by + h * 0.24)], fill=(255, 220, 80))
+    # dark houses, two lit windows
+    for hx in (0.06, 0.38):
+        d.rectangle([x + w * hx, y + h * 0.66, x + w * (hx + 0.12),
+                     y + h * 0.78], fill=(10, 12, 20))
+    d.rectangle([x + w * 0.09, y + h * 0.69, x + w * 0.11, y + h * 0.73],
+                fill=(255, 220, 120))
+    d.rectangle([x + w * 0.41, y + h * 0.69, x + w * 0.43, y + h * 0.73],
+                fill=(255, 220, 120))
 
 
 def sc_gambia(d, x, y, w, h):
@@ -621,7 +664,7 @@ def sc_elnino(d, x, y, w, h):
 SCENES = {"fort_hood": sc_fort_hood, "kyiv": sc_kyiv, "bitcoin": sc_bitcoin,
           "gambia": sc_gambia, "reko": sc_reko, "doha": sc_doha,
           "spicejet": sc_spicejet, "f16": sc_f16, "flood": sc_flood,
-          "golf": sc_golf, "elnino": sc_elnino}
+          "ukraine_grid": sc_ukraine_grid, "elnino": sc_elnino}
 
 
 # ---------------- world map ----------------
@@ -737,8 +780,9 @@ def draw_card(d, hero, x, y, w, sh, big):
     tf_deck = F_DECK if big else F_S_DECK
     tf_why = F_WHY if big else F_S_WHY
     d.text((x, ty), tag, font=tf_tag, fill=RED)
-    head_lh = 20 if big else 15
+    head_lh = 18 if big else 15
     deck_lh = 14 if big else 12
+    why_lh = 13 if big else 12
     lines = wrap(d, head, tf_head, w)
     hy = ty + (15 if big else 13)
     for j, line in enumerate(lines[:2]):
@@ -749,9 +793,12 @@ def draw_card(d, hero, x, y, w, sh, big):
         d.text((x, dy + k * deck_lh), line, font=tf_deck, fill=GREY)
     wy = dy + len(dlines[:2]) * deck_lh + 3
     why_prefix = "WHY IT MATTERS: " if big else "WHY: "
-    d.text((x, wy), fit(d, why_prefix + why, tf_why, w),
-           font=tf_why, fill=INK)
-    sy = wy + (14 if big else 12)
+    wlines = wrap(d, why_prefix + why, tf_why, w - 8)
+    for m, line in enumerate(wlines[:2]):
+        d.text((x + 8, wy + m * why_lh), line, font=tf_why, fill=INK)
+    d.rectangle([x, wy + 1, x + 3,
+                 wy + len(wlines[:2]) * why_lh - 2], fill=RED)
+    sy = wy + len(wlines[:2]) * why_lh + 3
     bw = badge_chip(d, x, sy, badge)
     d.text((x + bw + 8, sy + 1), fit(d, src, F_SRC, w - bw - 8),
            font=F_SRC, fill=GREY)
@@ -765,7 +812,7 @@ def main():
     # ---- masthead 0-104 ----
     d.rectangle([0, 0, W, 104], fill=NAVY)
     d.text((14, 8), "THE WORLD IN ONE DAY", font=F_KICK, fill=GOLD)
-    d.text((14, 26), "SATURDAY 5 DECEMBER 2026", font=F_TITLE,
+    d.text((14, 26), "SATURDAY 5 DECEMBER 2026", font=F_TITLE_SERIF,
            fill=(255, 255, 255))
     d.text((W - 14 - d.textlength("27 SOURCED STORIES", font=F_KICK), 8),
            "27 SOURCED STORIES", font=F_KICK, fill=(255, 255, 255))
@@ -776,11 +823,11 @@ def main():
     d.text((W - 14 - d.textlength("ALL 6 CONTINENTS", font=F_META), 48),
            "ALL 6 CONTINENTS", font=F_META, fill=(200, 205, 220))
     d.text((14, 68),
-           "BITCOIN BELOW $50,000  \u00b7  FORT HOOD FIRING SQUAD  \u00b7  "
-           "GAMBIA VOTES WITH MARBLES", font=F_HOOK, fill=GOLD)
+           "Gambia votes on Barrow's third term · Ukraine orders all-day "
+           "power cuts", font=F_HOOK, fill=GOLD)
     d.text((14, 86),
-           "KYIV MISSILES KILL 2  \u00b7  REKO DIQ HOSTAGES",
-           font=F_HOOK, fill=GOLD)
+           "Fort Hood execution set · SpiceJet halts flights — all dated "
+           "5 December", font=F_HOOK, fill=GOLD)
 
     # ---- timeline 104-126 ----
     d.rectangle([0, 104, W, 126], fill=CREAM)
@@ -799,19 +846,19 @@ def main():
     d.text((14, 150), "IN NUMBERS", font=F_TAG, fill=NAVY)
     nx = 108
     for num, card, l1, l2 in NUMBERS:
-        d.text((nx, 132), num, font=F_NUM, fill=NAVY)
+        d.text((nx, 128), num, font=F_NUM, fill=NAVY)
         sx = nx + d.textlength(num, font=F_NUM) + 3
-        d.text((sx, 132), card, font=F_NUM_SUP, fill=RED)
-        d.text((nx, 156), fit(d, l1, F_NUM_LBL, 146), font=F_NUM_LBL,
+        d.text((sx, 128), card, font=F_NUM_SUP, fill=RED)
+        d.text((nx, 160), fit(d, l1, F_NUM_LBL, 146), font=F_NUM_LBL,
                fill=GREY)
-        d.text((nx, 167), fit(d, l2, F_NUM_LBL, 146), font=F_NUM_LBL,
+        d.text((nx, 171), fit(d, l2, F_NUM_LBL, 146), font=F_NUM_LBL,
                fill=GREY)
         nx += 152
 
     # ---- big heroes 182-395: 3 cols ----
     for i in range(3):
         x = 8 + i * 338
-        draw_card(d, HEROES[i], x, 182, 326, 88, True)
+        draw_card(d, HEROES[i], x, 182, 326, 80, True)
 
     # ---- small heroes: 4 cols x 2 rows, 402-578 and 586-762 ----
     for i in range(3, 11):

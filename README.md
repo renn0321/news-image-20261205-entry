@@ -5,19 +5,20 @@ news in one image. $100 prize pool, top 50 paid. Deadline 2026-12-07T00:00Z.
 
 ## The image
 
-`entry.png` (1024×1024, 210,115 bytes) is a one-page newspaper poster:
+`entry.png` (1024×1024, 222,069 bytes) is a one-page newspaper poster:
 
-- Masthead: **SATURDAY 5 DECEMBER 2026**, with five named headlines as
-  the hook — Bitcoin below $50,000, the Fort Hood firing squad, Gambia
-  votes with marbles, Kyiv missiles kill 2, Reko Diq hostages.
+- Masthead: **SATURDAY 5 DECEMBER 2026** in serif, with four
+  sentence-case headline hooks — Gambia votes on Barrow's third term,
+  Ukraine orders all-day power cuts, Fort Hood execution set, SpiceJet
+  halts flights.
 - 11 numbered hero cards (3 big + 4 + 4), each with a bold drawn scene,
-  a headline, a 2-line deck, a WHY line, a CONFIRMED / OFFICIAL / CLAIM
-  badge and sources: Fort Hood, Kyiv, Bitcoin, Gambia, Reko Diq, Doha
-  Forum, SpiceJet, F-16 over Hormuz, Gaza floods, Australian Open golf,
-  record El Niño.
+  a serif headline, a 2-line deck, a 2-line WHY IT MATTERS block, a
+  CONFIRMED / OFFICIAL / CLAIM badge and sources: Fort Hood, Kyiv,
+  Bitcoin, Gambia, Reko Diq, Doha Forum, SpiceJet, F-16 over Hormuz,
+  Gaza floods, Ukraine all-day power cuts, record El Niño.
 - IN NUMBERS strip with 2-line explanations and superscript card numbers
-  ($49,581, 65 yrs, 1.15m, 20+, 6 days, 24th).
-- A 6-event UTC timeline (01:50–20:38) and a real equirectangular world
+  (28th, 65 yrs, 1.15m, 20+, 6 days, 24th).
+- A 6-event UTC timeline (00:00–20:38) and a real equirectangular world
   map with numbered pins matching stories 1–11.
 - ALSO ON: 16 more stories as a tagged table with source abbreviations.
 - A DATE CHECK strip: every story was in the news on Saturday 5 December
